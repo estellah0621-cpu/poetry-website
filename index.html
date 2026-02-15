@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Poetry Corner</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 14px; }
+    .top { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+    a.button { border:1px solid #222; padding:10px 14px; border-radius:10px; text-decoration:none; color:#222; }
+    .poem { border:1px solid #ddd; border-radius:12px; padding:16px; margin-top:16px; }
+    pre { white-space: pre-wrap; font-family: inherit; }
+    .meta { font-size: 12px; opacity: .7; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div>
+      <h1 style="margin:0;">Poetry Corner</h1>
+      <p style="margin:6px 0 0;">A public space to share poetry.</p>
+    </div>
+    <a class="button" href="submit.html">Post a Poem</a>
+  </div>
+
+  <div id="feed"></div>
+
+  <p>
+    <button id="clear">Clear all poems (only on your computer)</button>
+  </p>
+
+  <script>
+    const feed = document.getElementById("feed");
+    const poems = JSON.parse(localStorage.getItem("poems") || "[]");
+
+    if (poems.length === 0) {
+      feed.innerHTML = "<p>No poems yet. Click <b>Post a Poem</b> to add one.</p>";
+    } else {
+      feed.innerHTML = poems.map(p => {
+        const date = new Date(p.createdAt).toLocaleString();
+        return `
+          <div class="poem">
+            <h2 style="margin:0;">${escapeHtml(p.title)}</h2>
+            <pre>${escapeHtml(p.content)}</pre>
+            <div class="meta">${date}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("clear").addEventListener("click", () => {
+      localStorage.removeItem("poems");
+      location.reload();
+    });
+
+    function escapeHtml(str) {
+      return str.replaceAll("&","&amp;")
+                .replaceAll("<","&lt;")
+                .replaceAll(">","&gt;")
+                .replaceAll('"',"&quot;")
+                .replaceAll("'","&#039;");
+    }
+  </script>
+</body>
+</html>

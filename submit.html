@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Submit Poem</title>
+</head>
+<body>
+  <h1>Submit Your Poem</h1>
+
+  <form id="poemForm">
+    <label>Title:</label><br>
+    <input id="title" type="text" required><br><br>
+
+    <label>Your Poem:</label><br>
+    <textarea id="content" rows="10" cols="50" required></textarea><br><br>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <p><a href="index.html">Back Home</a></p>
+
+  <script>
+    document.getElementById("poemForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const title = document.getElementById("title").value.trim();
+      const content = document.getElementById("content").value.trim();
+      if (!title || !content) return;
+
+      const poems = JSON.parse(localStorage.getItem("poems") || "[]");
+      poems.unshift({ title, content, createdAt: Date.now() });
+      localStorage.setItem("poems", JSON.stringify(poems));
+
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html>
